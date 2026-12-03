@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="观看 ScreenGlass 产品短片《光隙之后》。ScreenGlass 是一款 Windows 桌面柔光工具。">
+  <title>光隙之后 · ScreenGlass</title>
+  <style>
+    :root { color-scheme: dark; font-family: "Segoe UI", "Microsoft YaHei UI", sans-serif; }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; min-height: 100vh; color: #f3f1fa;
+      background: radial-gradient(ellipse at 72% 0%, #303149 0%, #191a25 38%, #101116 75%);
+    }
+    main { width: min(100% - 2rem, 64rem); margin: 0 auto; padding: clamp(2rem, 7vw, 5rem) 0; }
+    nav, .actions { display: flex; align-items: center; flex-wrap: wrap; gap: .75rem 1.25rem; }
+    nav { justify-content: space-between; }
+    a { color: #d9d7ff; text-underline-offset: .24em; }
+    a:focus-visible, video:focus-visible { outline: 2px solid #d9d7ff; outline-offset: 5px; }
+    .brand { color: inherit; font-weight: 600; text-decoration: none; }
+    h1 { margin: clamp(2rem, 5vw, 4rem) 0 .5rem; font-size: clamp(2.6rem, 8vw, 5rem); letter-spacing: -.045em; }
+    p { margin: 0; color: #c9c7d7; line-height: 1.6; }
+    .player {
+      margin: 1.5rem 0 1.25rem; padding: .45rem; border: 1px solid #686981;
+      border-radius: 1rem; background: #252635;
+      box-shadow: 0 0 3rem #8184d323, 0 1.5rem 3rem #0006;
+    }
+    video { display: block; width: 100%; aspect-ratio: 16 / 9; background: #14141b; border-radius: .62rem; }
+  </style>
+</head>
+<body>
+  <main>
+    <nav aria-label="产品链接">
+      <a class="brand" href="https://github.com/legalstark/ScreenGlass">ScreenGlass</a>
+      <a href="https://github.com/legalstark/ScreenGlass/releases/latest">下载 Windows 版</a>
+    </nav>
+    <h1>光隙之后</h1>
+    <p>ScreenGlass 产品短片 · 28 秒</p>
+    <figure class="player">
+      <video controls playsinline preload="metadata" aria-label="播放光隙之后"
+             poster="media/screenglass-after-hours-poster.jpg">
+        <source src="media/screenglass-after-hours.mp4" type="video/mp4">
+      </video>
+    </figure>
+    <div class="actions">
+      <a href="media/screenglass-after-hours.mp4" download>下载宣传片（MP4）</a>
+    </div>
+  </main>
+</body>
+</html>

@@ -63,7 +63,7 @@
    </ControlTemplate></Setter.Value></Setter>
   </Style>
  </UserControl.Resources>
- <Border Background="{DynamicResource GlassCard}" BorderBrush="#90FFFFFF" BorderThickness="1" CornerRadius="14" Padding="13,12">
+ <Border Background="{DynamicResource GlassCard}" BorderBrush="{DynamicResource CardEdge}" BorderThickness="1" CornerRadius="14" Padding="13,12">
   <StackPanel>
    <Grid Margin="0,0,0,9"><TextBlock Text="每屏调暗" FontSize="11" FontWeight="SemiBold"/><TextBlock Text="D I M M I N G" FontSize="7" Foreground="{DynamicResource Muted}" HorizontalAlignment="Right" VerticalAlignment="Center"/></Grid>
    <ComboBox x:Name="ScreenChoice" Style="{StaticResource DisplayChoice}" SelectedValuePath="Id" SelectionChanged="SelectScreen" AutomationProperties.Name="选择显示器" ToolTip="{Binding SelectedItem.Label, RelativeSource={RelativeSource Self}}">

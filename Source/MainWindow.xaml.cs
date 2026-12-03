@@ -137,8 +137,7 @@ public partial class MainWindow : Window
         if (ready) return;
         handle = new WindowInteropHelper(this).Handle;
         HwndSource.FromHwnd(handle)?.AddHook(WindowMessage);
-        VersionCaption.Text = $"JEWEL COLLECTION    /    {ReleaseUpdates.CurrentVersion}";
-        SettingsStatus.Text = $"ScreenGlass {ReleaseUpdates.CurrentVersion} · JEWEL COLLECTION";
+        SettingsStatus.Text = $"ScreenGlass {ReleaseUpdates.CurrentVersion}";
         LoadPreferences();
         InitializeHotkeys();
         BuildOverlays();
@@ -244,6 +243,7 @@ public partial class MainWindow : Window
     internal void TogglePower()
     {
         enabled = !enabled;
+        if (skinId == SkinCatalog.LumenId) SkinCatalog.Apply(skinId, enabled);
         sounds.Play(enabled ? "on" : "off");
         PowerToggle.IsChecked = enabled;
         StatusTitle.Text = enabled ? "柔光，正在轻轻守护" : "柔光，已暂停";
@@ -359,9 +359,9 @@ public partial class MainWindow : Window
     internal void SetSkin(string id)
     {
         if (id == skinId) return;
-        SkinCatalog.Get(id);
+        if (!SkinCatalog.Contains(id)) throw new ArgumentOutOfRangeException(nameof(id));
         skinId = id;
-        SkinCatalog.Apply(id);
+        SkinCatalog.Apply(id, enabled);
         UpdateSkinButtons();
         UpdatePresets();
         PlayTouch();
@@ -369,7 +369,8 @@ public partial class MainWindow : Window
     }
     private void UpdateSkinButtons()
     {
-        foreach (var button in new[] { JadeSkin, SapphireSkin, RoseSkin, AmberSkin })
+        VersionCaption.Text = $"{(skinId == SkinCatalog.LumenId ? "光隙" : "JEWEL COLLECTION")}    /    {ReleaseUpdates.CurrentVersion}";
+        foreach (var button in new[] { JadeSkin, SapphireSkin, RoseSkin, AmberSkin, LumenSkin })
         {
             bool selected = (string)button.Tag == skinId;
             button.SetResourceReference(Control.BackgroundProperty, selected ? "SelectedSurface" : "GlassCard");

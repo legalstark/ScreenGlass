@@ -1,0 +1,137 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:sys="clr-namespace:System;assembly=mscorlib">
+ <sys:String x:Key="BrandLine">显示控制</sys:String>
+ <sys:String x:Key="ToolbarTitle">ScreenGlass　/　光隙</sys:String>
+ <sys:String x:Key="HomeTitle">柔光工作台</sys:String>
+ <sys:String x:Key="SettingsTitle">偏好设置</sys:String>
+ <Visibility x:Key="JewelDetail">Collapsed</Visibility>
+ <sys:String x:Key="ScenesTitle">柔光场景</sys:String>
+ <GridLength x:Key="PowerArtWidth">224</GridLength>
+ <SolidColorBrush x:Key="WindowEdge" Color="#77888A93"/>
+
+ <DrawingBrush x:Key="MicroDots" TileMode="Tile" ViewportUnits="Absolute" Viewport="0,0,2.8,2.8"
+               ViewboxUnits="Absolute" Viewbox="0,0,2.8,2.8">
+  <DrawingBrush.Drawing>
+   <GeometryDrawing Brush="White"><GeometryDrawing.Geometry>
+    <EllipseGeometry Center="1.4,1.4" RadiusX="1.1" RadiusY="1.1"/>
+   </GeometryDrawing.Geometry></GeometryDrawing>
+  </DrawingBrush.Drawing>
+ </DrawingBrush>
+
+ <!-- The same optical switch occupies the two existing power buttons. -->
+ <Style x:Key="LensButton" TargetType="Button">
+  <Setter Property="Cursor" Value="Hand"/>
+  <Setter Property="MinHeight" Value="80"/>
+  <Setter Property="Template"><Setter.Value>
+   <ControlTemplate TargetType="Button">
+    <Viewbox Stretch="Uniform" MaxHeight="118" Margin="2">
+     <Grid Width="204" Height="98" Background="Transparent">
+      <Border Margin="11,15" CornerRadius="28" Background="{DynamicResource TrackSurface}"
+              BorderBrush="{DynamicResource CardEdge}" BorderThickness="1.3">
+       <Border.Effect><DropShadowEffect Color="#121018" BlurRadius="9" ShadowDepth="4" Opacity=".26"/></Border.Effect>
+      </Border>
+      <Border Margin="13,17" CornerRadius="26" BorderThickness="1" BorderBrush="#25928F94"/>
+      <Path Data="M 49,48 h 4 m 5,0 h 2 m 5,0 h 2 M 139,48 h 2 m 5,0 h 2 m 5,0 h 4"
+            Stroke="{DynamicResource Muted}" StrokeThickness="1.6" Opacity=".6"/>
+      <Grid x:Name="Tile" HorizontalAlignment="Left" RenderTransform="{DynamicResource TileMotion}" Margin="17,0" Width="65" Height="63">
+       <Border CornerRadius="23" Background="{DynamicResource TileMaterial}" BorderThickness="1" BorderBrush="{DynamicResource CardEdge}">
+        <Border.Effect><DropShadowEffect Color="#201B24" BlurRadius="8" ShadowDepth="2" Opacity=".45"/></Border.Effect>
+       </Border>
+       <Path x:Name="Halo" Data="M 2,34 L 2,23 Q 2,2 24,2 L 41,2" Stroke="{DynamicResource GlassGlow}" StrokeThickness="2.6" StrokeStartLineCap="Round" StrokeEndLineCap="Round" Effect="{DynamicResource RimLight}"/>
+       <Path Data="M 2,33 L 2,23 Q 2,2 24,2 L 39,2" Stroke="{DynamicResource Glint}" StrokeThickness=".9"/>
+       <Grid Width="38" Height="38" OpacityMask="{StaticResource MicroDots}">
+        <Grid OpacityMask="{DynamicResource SunMask}">
+         <Ellipse Width="17" Height="17" Fill="{DynamicResource Symbol}"/>
+         <Path Data="M19,0 V7 M19,31 V38 M0,19 H7 M31,19 H38 M5,5 L10,10 M28,28 L33,33 M5,33 L10,28 M28,10 L33,5"
+               Stroke="{DynamicResource Symbol}" StrokeThickness="2.8"/>
+        </Grid>
+        <Path OpacityMask="{DynamicResource MoonMask}" Fill="{DynamicResource Symbol}"
+              Data="M 22,3 C 16,9 16,18 23,23 C 27,26 31,26 35,25 C 31,34 22,38 13,33 C 5,29 2,20 6,12 C 9,6 15,3 22,3 Z M 32,4 L 33,7 36,8 33,9 32,12 31,9 28,8 31,7 Z"/>
+       </Grid>
+      </Grid>
+     </Grid>
+    </Viewbox>
+    <ControlTemplate.Triggers>
+     <Trigger Property="IsPressed" Value="True"><Setter TargetName="Tile" Property="Opacity" Value=".78"/></Trigger>
+    </ControlTemplate.Triggers>
+   </ControlTemplate>
+  </Setter.Value></Setter>
+ </Style>
+
+ <Style TargetType="ToggleButton">
+  <Setter Property="Width" Value="45"/><Setter Property="Height" Value="24"/>
+  <Setter Property="Cursor" Value="Hand"/>
+  <Setter Property="Template"><Setter.Value><ControlTemplate TargetType="ToggleButton">
+   <Border Background="{DynamicResource TrackSurface}" BorderBrush="{DynamicResource CardEdge}" BorderThickness="1" CornerRadius="9">
+    <Border x:Name="Bead" Width="18" Margin="2" HorizontalAlignment="Left" Background="{DynamicResource TileMaterial}"
+            CornerRadius="7" BorderBrush="{DynamicResource CardEdge}" BorderThickness="1">
+     <Ellipse x:Name="Light" Width="4" Height="4" Fill="{DynamicResource Muted}"/>
+    </Border>
+   </Border>
+   <ControlTemplate.Triggers>
+    <Trigger Property="IsChecked" Value="True">
+     <Setter TargetName="Bead" Property="HorizontalAlignment" Value="Right"/>
+     <Setter TargetName="Bead" Property="BorderBrush" Value="{DynamicResource GlassGlow}"/>
+     <Setter TargetName="Light" Property="Fill" Value="{DynamicResource Green}"/>
+    </Trigger>
+    <Trigger Property="IsEnabled" Value="False"><Setter Property="Opacity" Value=".5"/></Trigger>
+   </ControlTemplate.Triggers>
+  </ControlTemplate></Setter.Value></Setter>
+ </Style>
+
+ <Style TargetType="Button">
+  <Setter Property="Foreground" Value="{DynamicResource Ink}"/><Setter Property="Background" Value="{DynamicResource GlassCard}"/>
+  <Setter Property="BorderBrush" Value="{DynamicResource CardEdge}"/><Setter Property="BorderThickness" Value="1"/>
+  <Setter Property="FontSize" Value="13"/><Setter Property="Padding" Value="14,10"/><Setter Property="Cursor" Value="Hand"/>
+  <Setter Property="Template"><Setter.Value><ControlTemplate TargetType="Button">
+   <Border x:Name="Face" CornerRadius="8" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}"
+           BorderThickness="{TemplateBinding BorderThickness}" Padding="{TemplateBinding Padding}">
+    <ContentPresenter HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}" VerticalAlignment="Center"/>
+   </Border>
+   <ControlTemplate.Triggers>
+    <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="Face" Property="BorderBrush" Value="{DynamicResource SelectedStroke}"/></Trigger>
+    <Trigger Property="IsPressed" Value="True"><Setter TargetName="Face" Property="Background" Value="{DynamicResource SelectedSurface}"/></Trigger>
+   </ControlTemplate.Triggers>
+  </ControlTemplate></Setter.Value></Setter>
+ </Style>
+
+ <Style TargetType="ScrollBar">
+  <Style.Triggers>
+   <Trigger Property="Orientation" Value="Vertical">
+    <Setter Property="Width" Value="8"/>
+    <Setter Property="Template"><Setter.Value><ControlTemplate TargetType="ScrollBar">
+     <Track x:Name="PART_Track" IsDirectionReversed="True">
+      <Track.DecreaseRepeatButton><RepeatButton Command="ScrollBar.PageUpCommand" Focusable="False"><RepeatButton.Template><ControlTemplate TargetType="RepeatButton"><Border Background="Transparent"/></ControlTemplate></RepeatButton.Template></RepeatButton></Track.DecreaseRepeatButton>
+      <Track.Thumb><Thumb><Thumb.Template><ControlTemplate TargetType="Thumb">
+       <Border Background="{DynamicResource MeterTrack}" Margin="2,3" CornerRadius="2"/>
+      </ControlTemplate></Thumb.Template></Thumb></Track.Thumb>
+      <Track.IncreaseRepeatButton><RepeatButton Command="ScrollBar.PageDownCommand" Focusable="False"><RepeatButton.Template><ControlTemplate TargetType="RepeatButton"><Border Background="Transparent"/></ControlTemplate></RepeatButton.Template></RepeatButton></Track.IncreaseRepeatButton>
+     </Track>
+    </ControlTemplate></Setter.Value></Setter>
+   </Trigger>
+  </Style.Triggers>
+ </Style>
+
+ <Style TargetType="Slider">
+  <Setter Property="Height" Value="36"/><Setter Property="IsMoveToPointEnabled" Value="True"/>
+  <Setter Property="Template"><Setter.Value><ControlTemplate TargetType="Slider">
+   <Grid Background="Transparent">
+    <Border Height="4" CornerRadius="2" Margin="1,0" Background="{DynamicResource MeterTrack}"/>
+    <Track x:Name="PART_Track" Height="30">
+     <Track.DecreaseRepeatButton><RepeatButton Command="Slider.DecreaseLarge" Focusable="False"><RepeatButton.Template><ControlTemplate TargetType="RepeatButton">
+      <Border Height="4" CornerRadius="2" Background="{DynamicResource Green}"/>
+     </ControlTemplate></RepeatButton.Template></RepeatButton></Track.DecreaseRepeatButton>
+     <Track.Thumb><Thumb Width="26" Cursor="Hand"><Thumb.Template><ControlTemplate TargetType="Thumb">
+      <Border Height="20" CornerRadius="7" Background="{DynamicResource TileMaterial}" BorderBrush="{DynamicResource SelectedStroke}" BorderThickness="1">
+       <Rectangle Width="2" Height="8" RadiusX="1" RadiusY="1" Fill="{DynamicResource Green}"/>
+      </Border>
+     </ControlTemplate></Thumb.Template></Thumb></Track.Thumb>
+     <Track.IncreaseRepeatButton><RepeatButton Command="Slider.IncreaseLarge" Focusable="False"><RepeatButton.Template><ControlTemplate TargetType="RepeatButton">
+      <Border Background="Transparent"/>
+     </ControlTemplate></RepeatButton.Template></RepeatButton></Track.IncreaseRepeatButton>
+    </Track>
+   </Grid>
+  </ControlTemplate></Setter.Value></Setter>
+ </Style>
+</ResourceDictionary>

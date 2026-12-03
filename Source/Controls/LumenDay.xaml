@@ -1,0 +1,39 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:sys="clr-namespace:System;assembly=mscorlib">
+ <SolidColorBrush x:Key="Ink" Color="#302C26"/>
+ <SolidColorBrush x:Key="Muted" Color="#625A4E"/>
+ <SolidColorBrush x:Key="Green" Color="#7F4D19"/>
+ <SolidColorBrush x:Key="SelectedSurface" Color="#58EFC887"/>
+ <SolidColorBrush x:Key="SelectedStroke" Color="#B78C5928"/>
+ <SolidColorBrush x:Key="MenuSurface" Color="#F6ECDA"/>
+ <SolidColorBrush x:Key="RailSurface" Color="#50FFFAE9"/>
+ <SolidColorBrush x:Key="ChipSurface" Color="#DBE9DDC8"/>
+ <SolidColorBrush x:Key="Hairline" Color="#36867559"/>
+ <SolidColorBrush x:Key="CardEdge" Color="#B5FFFCED"/>
+ <SolidColorBrush x:Key="TrackSurface" Color="#BBD6C7AD"/>
+ <SolidColorBrush x:Key="MeterTrack" Color="#55897861"/>
+ <SolidColorBrush x:Key="Symbol" Color="#604622"/>
+ <SolidColorBrush x:Key="GlassGlow" Color="#F5B843"/>
+ <SolidColorBrush x:Key="Glint" Color="#FFFFEABA"/>
+ <SolidColorBrush x:Key="Tint" Color="#4FC79847"/>
+ <LinearGradientBrush x:Key="GlassSurface" StartPoint="0,0" EndPoint="1,1">
+  <GradientStop Color="#F6FCF3DE" Offset="0"/>
+  <GradientStop Color="#EDDBCFBA" Offset="0.52"/>
+  <GradientStop Color="#F4F1E6D2" Offset="1"/>
+ </LinearGradientBrush>
+ <LinearGradientBrush x:Key="GlassCard" StartPoint="0,0" EndPoint="1,1">
+  <GradientStop Color="#A6FFF9E9" Offset="0"/>
+  <GradientStop Color="#61F7E9CE" Offset="0.52"/>
+  <GradientStop Color="#8EF4E5C7" Offset="1"/>
+ </LinearGradientBrush>
+ <LinearGradientBrush x:Key="TileMaterial" StartPoint="0,0" EndPoint="1,1">
+  <GradientStop Color="#FFFEF0" Offset="0"/>
+  <GradientStop Color="#EADBC0" Offset="0.52"/>
+  <GradientStop Color="#DBBF88" Offset="1"/>
+ </LinearGradientBrush>
+ <RadialGradientBrush x:Key="HeroBloom"><GradientStop Color="#9FFFCA6B"/><GradientStop Offset="1" Color="#00888CA8"/></RadialGradientBrush>
+ <DropShadowEffect x:Key="RimLight" Color="#F5B843" BlurRadius="9" ShadowDepth="0" Opacity=".98"/>
+ <TranslateTransform x:Key="TileMotion" X="0"/>
+ <SolidColorBrush x:Key="SunMask" Color="#FFFFFFFF"/>
+ <SolidColorBrush x:Key="MoonMask" Color="#00FFFFFF"/>
+ <sys:String x:Key="PowerCaption">光隙　/　昼光</sys:String>
+</ResourceDictionary>

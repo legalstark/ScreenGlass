@@ -10,6 +10,18 @@ internal sealed record JewelSkin(string Id, string Name, string Accent, string I
 
 internal static class SkinCatalog
 {
+    internal const string LumenId = "lumen";
+    internal static string Name(string id) => id == LumenId ? "光隙" : Get(id).Name;
+    private static ResourceDictionary? jewelResources;
+    private static ResourceDictionary? lumenResources;
+    private static ResourceDictionary? daylight;
+    private static ResourceDictionary? moonlight;
+    private static bool lumenNight;
+
+    private static ResourceDictionary LoadTheme(string name) => new()
+    {
+        Source = new Uri($"/ScreenGlass;component/Controls/{name}.xaml", UriKind.Relative)
+    };
     public static IReadOnlyList<JewelSkin> All { get; } = new[]
     {
         new JewelSkin("jade", "翡翠", "#328F73", "#183E36", "#607B72", "#D9EDE4",
@@ -36,13 +48,40 @@ internal static class SkinCatalog
     }
     public static bool Contains(string id)
     {
+        if (id == LumenId) return true;
         foreach (var skin in All) if (skin.Id == id) return true;
         return false;
     }
-    public static void Apply(string id)
+    public static void Apply(string id, bool powerOn = false)
     {
+        var app = Application.Current;
+        jewelResources ??= app.Resources;
+        if (id == LumenId)
+        {
+            bool switching = app.Resources == lumenResources;
+            if (switching && lumenNight == powerOn) return;
+            var palette = powerOn ? moonlight ??= LoadTheme("LumenNight") : daylight ??= LoadTheme("LumenDay");
+            if (lumenResources == null)
+            {
+                lumenResources = new ResourceDictionary();
+                lumenResources.MergedDictionaries.Add(jewelResources);
+                lumenResources.MergedDictionaries.Add(LoadTheme("LumenControls"));
+                lumenResources.MergedDictionaries.Add(palette);
+            }
+            else
+            {
+                var layers = lumenResources.MergedDictionaries;
+                layers[2] = switching && SystemParameters.ClientAreaAnimation
+                    ? LumenTransition.FromCurrent(layers[2], palette)
+                    : palette;
+            }
+            lumenNight = powerOn;
+            if (app.Resources != lumenResources) app.Resources = lumenResources;
+            return;
+        }
         var skin = Get(id);
-        var resources = Application.Current.Resources;
+        if (app.Resources != jewelResources) app.Resources = jewelResources;
+        var resources = jewelResources;
         resources["Ink"] = Brush(skin.Ink);
         resources["Muted"] = Brush(skin.Muted);
         resources["Green"] = Brush(skin.Accent);

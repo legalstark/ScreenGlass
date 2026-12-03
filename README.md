@@ -1,6 +1,12 @@
-# ScreenGlass 0.8.0
+# ScreenGlass 0.10.1
 
 给屏幕戴上一副珠宝太阳镜。原生 Windows 柔光工具，透明磨砂、切面宝石与金属细节。
+
+## 产品短片 · 光隙之后
+
+[![观看 ScreenGlass 产品短片《光隙之后》](docs/media/screenglass-after-hours-poster.jpg)](https://legalstark.github.io/ScreenGlass/)
+
+[观看短片（28 秒）](https://legalstark.github.io/ScreenGlass/)
 
 ![四套珠宝皮肤](docs/skins.png)
 
@@ -12,13 +18,15 @@
 
 ## 使用
 
+- 字体笔画发虚时，打开「偏好设置 → 文字清晰度」，拖动笔画对比度后点击「应用对比度」。也可点击「校准 ClearType…」，让 Windows 按显示器展示字样供你挑选。设置保存在当前 Windows 用户下，退出 ScreenGlass 后仍有效，适用于采用 ClearType 的应用文字。
 - 单击托盘打开快捷框；双击打开完整工作台；点击外部或 Esc 收起；托盘右键可退出。
 - 在托盘右键菜单选择「检查更新…」。发现更新时，可打开 GitHub 发布页下载新版。
 - 点击太阳镜开关柔光，镜片与滑块上滚轮每次调整 1%，Shift + 滚轮每次调整 5%。
 - 强度 5%–60%；智能跟随时为遮罩上限，手动模式为固定强度。调整强度或场景不自动开启柔光。
 - 日常 28%、阅读 38%、深夜 50%；微暖色调改为每屏独立选项。自定义强度不再错误高亮场景。
 - 智能跟随保留原来的连续亮度曲线，明显明暗变化在下一次采样时响应，并平滑过渡；小幅波动保持上次柔光强度，减少白底滚动微调。采样间隔约 0.96 秒，无额外确认等待。低敏模式独立使用原有触发阈值与连续两次确认，触发亮度可调为 30%–90%。
-- 四套皮肤：翡翠、蓝宝石、玫瑰碧玺、香槟琥珀。快捷框底部色点或偏好页可切换，玻璃、文字、金属框和镜片一起变化，选择保存，不影响柔光算法。
+- 新增「光隙」明暗玻璃皮肤，暂停柔光时呈暖昼色，开启时呈冷夜色。在偏好设置的「界面风格」或快捷框底部的 ◐ 按钮切换。
+- 四套珠宝配色：翡翠、蓝宝石、玫瑰碧玺、香槟琥珀。快捷框底部色点或偏好页可切换，玻璃、文字、金属框和镜片一起变化，选择保存，不影响柔光算法。
 - 音效提高可听度，并在后台同步播放。设置页可试听，快捷框喇叭右键也可试听；试听不改变静音设置。没有音频设备或播放失败时明确提示，不调整系统音量。
 - Ctrl + Alt + S 开关柔光，Ctrl + Alt + A 切换智能跟随。偏好页可点击输入框录入自定义组合键，立即生效并保存；支持恢复默认，重复或被占用时明确提示。
 - 快捷框随内容决定高度，窗口按显示器工作区与 DPI 放置；空间不足可滚动。镜片动效遵循系统动画设置。
@@ -65,7 +73,7 @@ $env:NUGET_PACKAGES = "$env:LOCALAPPDATA/ScreenGlass.Build/nuget"
 ./scripts/Publish.ps1 -Dotnet "$env:LOCALAPPDATA/ScreenGlass.Build/dotnet/dotnet.exe"
 ```
 
-保留产物为 `App/ScreenGlass.exe`、`dist/ScreenGlass-0.8.0-win-x64.zip`、其 `.sha256` 和 `dist/ScreenGlass-0.8.0-source.zip`。发布暂存目录自动清理，不重复保留解压副本。
+保留产物为 `App/ScreenGlass.exe`、`dist/ScreenGlass-0.10.1-win-x64.zip`、其 `.sha256` 和 `dist/ScreenGlass-0.10.1-source.zip`。发布暂存目录自动清理，不重复保留解压副本。
 
 发版时同步更新 `Source/ScreenGlass.csproj` 中的三段版本号和 Git 标签。GitHub Actions 可通过 `v*` 标签或手动触发构建。版本检查读取最新正式 Release，例如 `v0.8.0`。发布时将对应的 Windows x64 ZIP 附到 Release。
 

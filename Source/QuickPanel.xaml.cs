@@ -42,7 +42,7 @@ public partial class QuickPanel : Window
         LowSwitch.IsChecked = controller.IsLowSensitivity;
         LowSwitch.IsEnabled = controller.IsAutomatic;
         LowSwitch.Opacity = controller.IsAutomatic ? 1 : 0.4;
-        SkinCaption.Text = $" / {SkinCatalog.Get(controller.SkinId).Name} · {ReleaseUpdates.CurrentVersion}";
+        SkinCaption.Text = $" / {SkinCatalog.Name(controller.SkinId)} · {ReleaseUpdates.CurrentVersion}";
         ModeHint.Text = controller.IsAutomatic ? "柔光上限 · 智能跟随" : "柔光强度 · 手动";
         SoundWaves.Visibility = controller.IsSoundEnabled ? Visibility.Visible : Visibility.Collapsed;
         MuteLine.Visibility = controller.IsSoundEnabled ? Visibility.Collapsed : Visibility.Visible;
@@ -56,7 +56,7 @@ public partial class QuickPanel : Window
             button.SetResourceReference(Control.BackgroundProperty, selected ? "SelectedSurface" : "GlassCard");
             button.SetResourceReference(Control.BorderBrushProperty, selected ? "SelectedStroke" : "GlassCard");
         }
-        foreach (var button in new[] { JadeSkin, SapphireSkin, RoseSkin, AmberSkin })
+        foreach (var button in new[] { JadeSkin, SapphireSkin, RoseSkin, AmberSkin, LumenSkin })
         {
             bool selected = (string)button.Tag == controller.SkinId;
             button.SetResourceReference(Control.BackgroundProperty, selected ? "SelectedSurface" : "GlassCard");
